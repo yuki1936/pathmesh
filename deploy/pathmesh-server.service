@@ -1,0 +1,19 @@
+[Unit]
+Description=PathMesh server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pathmesh
+Group=pathmesh
+EnvironmentFile=/etc/pathmesh/server.env
+ExecStart=/usr/local/bin/pathmesh-server
+WorkingDirectory=/var/lib/pathmesh
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pathmesh
+
+[Install]
+WantedBy=multi-user.target

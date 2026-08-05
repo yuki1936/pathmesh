@@ -1,0 +1,6 @@
+/target/
+/data/
+/pathmesh-web/node_modules/
+/pathmesh-web/dist/
+*.log
+.env

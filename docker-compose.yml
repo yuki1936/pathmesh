@@ -1,0 +1,35 @@
+services:
+  server:
+    build:
+      context: .
+      target: server
+    environment:
+      PATHMESH_ADMIN_TOKEN: ${PATHMESH_ADMIN_TOKEN:?set PATHMESH_ADMIN_TOKEN}
+      PATHMESH_AGENT_TOKEN: ${PATHMESH_AGENT_TOKEN:?set PATHMESH_AGENT_TOKEN}
+    ports:
+      - "8080:8080"
+    volumes:
+      - pathmesh-data:/app/data
+    restart: unless-stopped
+
+  agent:
+    build:
+      context: .
+      target: agent
+    environment:
+      PATHMESH_SERVER: http://server:8080
+      PATHMESH_AGENT_TOKEN: ${PATHMESH_AGENT_TOKEN:?set PATHMESH_AGENT_TOKEN}
+      PATHMESH_AGENT_NAME: local-agent
+      PATHMESH_AGENT_LOCATION: local
+      PATHMESH_AGENT_PROVIDER: self-hosted
+    cap_add:
+      - NET_RAW
+    depends_on:
+      - server
+    volumes:
+      - pathmesh-agent-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  pathmesh-data:
+  pathmesh-agent-data:

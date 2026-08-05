@@ -1,0 +1,22 @@
+[Unit]
+Description=PathMesh probe agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pathmesh
+Group=pathmesh
+EnvironmentFile=/etc/pathmesh/agent.env
+ExecStart=/usr/local/bin/pathmesh-agent
+WorkingDirectory=/var/lib/pathmesh-agent
+Restart=always
+RestartSec=5
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pathmesh-agent
+
+[Install]
+WantedBy=multi-user.target
